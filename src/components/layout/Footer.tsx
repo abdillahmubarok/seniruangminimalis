@@ -112,7 +112,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4 - Project Gallery */}
+          {/* Column 4 - Google Maps */}
           <div>
             <h3 className="text-xl font-bold mb-6">Lokasi Kami</h3>
             <div className="relative w-full h-64 rounded-lg overflow-hidden border-2 border-amber-400 shadow-lg">
@@ -125,7 +125,7 @@ const Footer = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Lokasi SENI RUANG MINIMALIS PEKALONGAN"
-                className="filter grayscale hover:grayscale-0 transition-all duration-500"
+                className="transition-all duration-500"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 py-2 px-3 text-xs text-center transition-all duration-300 hover:bg-opacity-90">
                 <Link

@@ -1,4 +1,3 @@
-// components/home/CallToAction.tsx
 'use client'
 
 import React from 'react'
@@ -61,14 +60,14 @@ const CallToAction = ({
                   target={primaryButtonLink.startsWith('http') ? '_blank' : '_self'}
                   rel="noopener noreferrer"
                   className="group relative overflow-hidden bg-secondary text-primary px-8 py-4 rounded-lg font-bold 
-                           hover:text-white transition-colors duration-300 inline-flex items-center"
+                           hover:text-white active:text-white transition-colors duration-300 inline-flex items-center touch-manipulation"
                 >
-                  <span className="absolute inset-0 bg-primary transform scale-x-0 group-hover:scale-x-100 
+                  <span className="absolute inset-0 bg-primary transform scale-x-0 group-hover:scale-x-100 group-active:scale-x-100
                                 origin-left transition-transform duration-300"></span>
                   <span className="relative z-10 flex items-center">
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className="h-5 w-5 mr-2 transform group-hover:scale-110 transition-transform" 
+                      className="h-5 w-5 mr-2 transform group-hover:scale-110 group-active:scale-110 transition-transform" 
                       fill="currentColor" 
                       viewBox="0 0 24 24"
                     >
@@ -82,12 +81,12 @@ const CallToAction = ({
                   <Link 
                     href={secondaryButtonLink}
                     className="border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white 
-                            hover:text-primary transition-all duration-300 flex items-center group"
+                            hover:text-primary active:bg-white active:text-primary transition-all duration-300 flex items-center group touch-manipulation"
                   >
                     <span>{secondaryButtonText}</span>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className="h-4 w-4 ml-2 transform group-hover:translate-x-1 transition-transform" 
+                      className="h-4 w-4 ml-2 transform group-hover:translate-x-1 group-active:translate-x-1 transition-transform" 
                       fill="none" 
                       viewBox="0 0 24 24" 
                       stroke="currentColor"

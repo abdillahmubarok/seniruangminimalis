@@ -1,4 +1,5 @@
 // components/ui/PageHeader.tsx
+
 'use client'
 
 import React, { useEffect, useState } from 'react'
@@ -68,7 +69,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
 
     return (
         <section
-            className={`relative overflow-hidden ${heightClasses[pageHeight]} flex items-center`}
+            className={`relative overflow-hidden ${heightClasses[pageHeight]} flex items-center mt-0 md:mt-0`}
             style={{ zIndex: 0 }}
         >
             {/* Background Container with Fixed Position */}
@@ -95,12 +96,12 @@ const PageHeader: React.FC<PageHeaderProps> = ({
                 </div>
             </div>
 
-            {/* Content */}
-            <div className="container mx-auto px-4 py-16 relative z-20">
+            {/* Content - Adjusted padding for mobile */}
+            <div className="container mx-auto px-4 pt-24 pb-16 md:py-16 relative z-20">
                 <div className={`max-w-3xl ${alignmentClasses[alignment]}`}>
-                    {/* Breadcrumb navigation */}
+                    {/* Breadcrumb navigation - Improved mobile spacing */}
                     {showBreadcrumbs && (
-                        <nav className="flex items-center space-x-4 mb-6">
+                        <nav className="flex items-center space-x-4 mb-6 mt-6 md:mt-0">
                             <Link href="/" className="text-white hover:text-secondary transition-colors">
                                 Beranda
                             </Link>
