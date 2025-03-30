@@ -7,7 +7,7 @@ import Footer from '@/components/layout/Footer';
 import Script from 'next/script';
 
 // Konfigurasi font Poppins
-const poppins = Poppins({ 
+const poppins = Poppins({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   description: 'Spesialis desain interior dan konstruksi yang berkomitmen menghadirkan karya seni minimalis yang fungsional dan estetik di Pekalongan dan sekitarnya.',
   keywords: [
-    'desain interior', 'interior minimalis', 'plafon gypsum', 'wallpanel', 
+    'desain interior', 'interior minimalis', 'plafon gypsum', 'wallpanel',
     'backdrop tv', 'kitchen set', 'partisi', 'interior pekalongan'
   ],
   authors: [{ name: 'SENI RUANG MINIMALIS PEKALONGAN' }],
@@ -104,7 +104,7 @@ export default function RootLayout({
       <head>
         {/* Font Awesome dari CDN */}
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-        
+
         {/* Structured Data / JSON-LD untuk Local Business */}
         <script
           type="application/ld+json"
@@ -153,12 +153,20 @@ export default function RootLayout({
           }}
         />
       </head>
-      
+
       <body className={poppins.className}>
         <Header />
-        <main>{children}</main>
+
+        <main>
+          {/* Cloudflare Turnstile Script */}
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            strategy="afterInteractive"
+          />
+          {children}
+        </main>
         <Footer />
-        
+
         {/* Google Analytics - Uncomment dan ganti dengan ID Google Analytics sebenarnya saat siap */}
         {/* <Script
           src={`https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX`}

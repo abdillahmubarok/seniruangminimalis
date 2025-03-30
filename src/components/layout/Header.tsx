@@ -61,7 +61,7 @@ const Header = () => {
     { name: 'Tentang Kami', path: '/tentang-kami' },
     { name: 'Layanan', path: '/layanan' },
     { name: 'Portofolio', path: '/portfolio' },
-    { name: 'Hubungi Kami', path: '/contact' }
+    { name: 'Hubungi Kami', path: '/kontak' }
   ]
 
   // Items untuk tampilan tablet dengan dropdown
@@ -73,7 +73,7 @@ const Header = () => {
   const tabletDropdownItems = [
     { name: 'Tentang Kami', path: '/tentang-kami' },
     { name: 'Portofolio', path: '/portfolio' },
-    { name: 'Hubungi Kami', path: '/contact' }
+    { name: 'Hubungi Kami', path: '/kontak' }
   ]
 
   // Helper untuk mengecek apakah item dropdown sedang aktif
@@ -96,7 +96,7 @@ const Header = () => {
               />
             </div>
             <div className="ml-3">
-              <span className={`text-lg md:text-xl font-bold transition-all duration-300 ${isScrolled ? 'text-primary' : 'text-white'}`}>
+              <span className={`text-lg md:text-xl font-bold transition-all duration-300 ${isScrolled ? 'text-black' : 'text-white'}`}>
                 <span className="hidden sm:inline md:hidden lg:inline">SENI RUANG MINIMALIS</span>
                 <span className="sm:hidden">SRM</span>
                 <span className="hidden md:inline lg:hidden">SRM PEKALONGAN</span>
@@ -210,8 +210,8 @@ const Header = () => {
             </ul>
           </nav>
           
-          {/* CTA Button on desktop and tablet */}
-          <div className="hidden md:block">
+          {/* CTA Button Hubungi Kami via WhatsApp on desktop and tablet */}
+          {/* <div className="hidden md:block">
             <Link 
               href="https://wa.me/6285643132938"
               className="group bg-secondary hover:bg-secondary-dark text-white md:px-3 lg:px-5 md:py-2 lg:py-2.5 rounded-lg transition-all duration-300 flex items-center md:text-sm lg:text-base"
@@ -229,7 +229,7 @@ const Header = () => {
               <span className="md:hidden lg:inline">Hubungi Kami</span>
               <span className="hidden md:inline lg:hidden">Hubungi</span>
             </Link>
-          </div>
+          </div> */}
           
           {/* Mobile menu button */}
           <button
@@ -343,7 +343,7 @@ const Header = () => {
                 </ul>
               </nav>
               
-              <div className="mt-8 px-4">
+              {/* <div className="mt-8 px-4">
                 <h4 className="text-sm font-medium text-gray-500 mb-3">Hubungi kami via WhatsApp</h4>
                 <Link 
                   href="https://wa.me/6285643132938"
@@ -362,7 +362,7 @@ const Header = () => {
                   </svg>
                   Hubungi Kami di WhatsApp
                 </Link>
-              </div>
+              </div> */}
               
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-xs text-center text-gray-500">

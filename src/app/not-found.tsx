@@ -18,7 +18,7 @@ const NotFoundPage = () => {
         { name: 'Beranda', path: '/' },
         { name: 'Layanan', path: '/services' },
         { name: 'Portofolio', path: '/portfolio' },
-        { name: 'Hubungi Kami', path: '/contact' }
+        { name: 'Hubungi Kami', path: '/kontak' }
     ]
 
     return (

@@ -93,7 +93,7 @@ const GalleryLightbox = ({
       {/* Close button - improved for tablet */}
       <button 
         onClick={onClose}
-        className="absolute top-4 right-4 md:top-6 md:right-6 bg-white bg-opacity-20 rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-white text-2xl md:text-3xl hover:bg-opacity-30 transition-colors duration-300"
+        className="absolute top-4 right-4 md:top-6 md:right-6 bg-white bg-opacity-20 rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-black text-2xl md:text-3xl hover:bg-opacity-30 transition-colors duration-300"
         aria-label="Close lightbox"
       >
         &times;

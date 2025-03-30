@@ -123,7 +123,7 @@ const QuotationSection = () => {
             {/* Buttons */}
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/contact"
+                href="/kontak"
                 className="bg-primary text-white px-6 py-3 font-medium hover:bg-secondary transition-colors duration-300 animate-fade-in-up"
               >
                 Dapatkan Penawaran

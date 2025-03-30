@@ -70,7 +70,7 @@ export const services: ServiceCardProps[] = [
     {
         id: 'partisi-background',
         icon: 'fa-home',
-        title: 'Partisi & Background',
+        title: 'Partisi & Background Studio Live',
         description: 'Pembagian ruang yang cerdas dengan partisi dan background yang tidak hanya fungsional tetapi juga estetis.',
         variant: 'dark'
     },

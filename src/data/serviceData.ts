@@ -333,6 +333,24 @@ const serviceData: Record<string, ServiceDetail> = {
             {
                 src: "/images/section/porto/partisi-7.jpg",
                 alt: "Plafon PVC kamar mandi tahan air",
+            },
+
+            // Background studio live
+            {
+                src: "/images/section/porto/bg-studio-live-1.jpg",
+                alt: "Background studio live",
+            },
+            {
+                src: "/images/section/porto/bg-studio-live-2.jpg",
+                alt: "Background studio live",
+            },
+            {
+                src: "/images/section/porto/bg-studio-live-3.jpg",
+                alt: "Background studio live",
+            },
+            {
+                src: "/images/section/porto/bg-studio-live-4.jpg",
+                alt: "Background studio live",
             }
         ],
         features: [
