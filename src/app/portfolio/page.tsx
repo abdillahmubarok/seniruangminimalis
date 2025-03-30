@@ -4,10 +4,10 @@ import { Metadata } from 'next';
 import PageHeader from '@/components/ui/PageHeader';
 import TeamSection from '@/components/tentang-kami/TeamSection';
 import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
-import CTASection from '@/components/ui/CTASection';
 import PortfolioShowcase from '@/components/home/PortfolioSection';
 import PortfolioGallery from '@/components/portfolio/PortfolioGallery';
-import ClientLogos from '@/components/portfolio/ClientLogos';
+import CallToAction from '@/components/home/CallToAction';
+import TestimonialsSection from '@/components/home/TestimonialsSection';
 
 export const metadata: Metadata = {
     title: 'Portfolio | SENI RUANG MINIMALIS PEKALONGAN',
@@ -26,14 +26,8 @@ export default function PortfolioPage() {
             <PortfolioGallery />
             <TeamSection />
             <WhyChooseUsSection />
-            <CTASection
-                title="Siap Mengubah Ruangan Anda?"
-                subtitle="KONSULTASI DESAIN"
-                description="Konsultasikan kebutuhan interior Anda dengan tim profesional kami. Kami siap memberikan solusi terbaik untuk ruangan impian Anda."
-                primaryButtonText="Konsultasi Sekarang"
-                backgroundImage="/images/pages/portfolio-page.jpg"
-            />
-            <ClientLogos />
+            <TestimonialsSection />
+            <CallToAction />
         </main>
     )
 }

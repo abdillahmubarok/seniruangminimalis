@@ -3,6 +3,8 @@ import React, { useState, useEffect, FormEvent } from 'react'
 import Image from 'next/image'
 import AnimatedHeadline from '../ui/AnimatedHeadline'
 import Counter from '../ui/Counter'
+import { Turnstile } from "@marsidev/react-turnstile";
+import { toast, Toaster } from "sonner";
 
 const HeroSection = () => {
   const [slideIndex, setSlideIndex] = useState(0)
@@ -15,6 +17,8 @@ const HeroSection = () => {
     phone: '',
     message: ''
   })
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const slides = [
     '/images/hero/modern-house-bright-interior.jpg',
@@ -35,9 +39,15 @@ const HeroSection = () => {
       [name]: value
     })
   }
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
+    setIsSubmitting(true)
+
+    if (!turnstileToken) {
+      setIsSubmitting(false)
+      toast.error("error.turnstileToken");
+      return;
+    }
 
     // Format tanggal hari ini
     const today = new Date()
@@ -73,10 +83,10 @@ Terkirim melalui: Website Ikmal Plafon`
     // Format api.whatsapp.com kadang lebih stabil daripada wa.me untuk beberapa perangkat
     const encodedMessage = encodeURIComponent(message)
     const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`
-    
+
     // Log untuk debugging (opsional, dapat dihapus di produksi)
     console.log("URL WhatsApp:", whatsappUrl)
-    
+
     // Coba menggunakan location.href alih-alih window.open untuk kompatibilitas yang lebih baik
     window.location.href = whatsappUrl
   }
@@ -263,8 +273,16 @@ Terkirim melalui: Website Ikmal Plafon`
                 ></textarea>
               </div>
 
+              <Turnstile
+                siteKey="0x4AAAAAABDHfbipPDiclNWb"
+                onSuccess={(token) => setTurnstileToken(token)}
+                onExpire={() => setTurnstileToken(null)}
+                options={{ theme: "light" }}
+              />
+
               <button
                 type="submit"
+                disabled={isSubmitting || !turnstileToken}
                 className="w-full bg-primary text-white px-6 py-4 font-medium rounded-sm hover:bg-secondary hover:text-primary transition-colors duration-300 flex items-center justify-center group"
               >
                 <svg
