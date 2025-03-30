@@ -1,5 +1,4 @@
 'use client'
-
 import React from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
@@ -50,13 +49,15 @@ const ServiceOverview: React.FC<ServiceOverviewProps> = ({ image, content }) => 
       </div>
       
       <div className="mb-8">
-        <div className="relative w-full h-[400px] md:h-[500px] overflow-hidden rounded-md mb-8">
+        {/* Menggunakan rasio aspek 16:9 untuk memastikan orientasi horizontal */}
+        <div className="relative w-full aspect-[16/9] overflow-hidden rounded-md mb-8">
           <Image
             src={image}
             alt="Service overview"
             fill
             sizes="(max-width: 768px) 100vw, 800px"
-            className="object-cover hover:scale-105 transition-transform duration-700"
+            className="object-cover object-center hover:scale-105 transition-transform duration-700"
+            style={{ objectPosition: 'center 30%' }}
           />
         </div>
         

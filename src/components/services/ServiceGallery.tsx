@@ -1,16 +1,11 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import Lightbox from 'yet-another-react-lightbox'
-import Thumbnails from 'yet-another-react-lightbox/plugins/thumbnails'
-import Zoom from 'yet-another-react-lightbox/plugins/zoom'
-import Counter from 'yet-another-react-lightbox/plugins/counter'
-import 'yet-another-react-lightbox/styles.css'
-import 'yet-another-react-lightbox/plugins/thumbnails.css'
-import 'yet-another-react-lightbox/plugins/counter.css'
-
+import { motion, AnimatePresence } from 'framer-motion'
+// Ganti lightbox dengan PhotoSwipe yang lebih stabil dan mudah diakses
+import Lightbox from 'photoswipe-react'
+import 'photoswipe/dist/photoswipe.css'
 // Import CSS untuk custom styling
 import '../../app/globals.css'
 
@@ -24,17 +19,23 @@ interface ServiceGalleryProps {
 // Aspek rasio yang bisa digunakan untuk variasi
 const aspectRatios = ['aspect-square', 'aspect-video', 'aspect-[4/3]', 'aspect-[2/3]', 'aspect-[3/2]', 'aspect-[9/16]', 'aspect-[1/1.5]'];
 
-// Fungsi untuk mendapatkan class tinggi acak
-const getRandomHeight = () => {
-    const heights = ['h-auto', 'h-full'];
-    return heights[Math.floor(Math.random() * heights.length)];
-};
-
 // Fungsi untuk mendapatkan padding bottom acak (untuk efek jarak yang bervariasi)
 const getRandomSpacing = () => {
     const spacings = ['mb-3', 'mb-4', 'mb-5', 'mb-6'];
     return spacings[Math.floor(Math.random() * spacings.length)];
 };
+
+// Komponen Skeleton untuk item masonry
+const MasonryItemSkeleton = ({ aspectRatio, spacing }: { aspectRatio: string, spacing: string }) => (
+    <div className={`break-inside-avoid ${spacing}`}>
+        <div className={`relative rounded-lg ${aspectRatio} bg-gray-200 overflow-hidden`}>
+            <div className="absolute inset-0">
+                <div className="animate-shimmer absolute inset-0 
+                    bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:400%_100%]" />
+            </div>
+        </div>
+    </div>
+);
 
 const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
     const [isOpen, setIsOpen] = useState(false)
@@ -42,18 +43,42 @@ const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
     const [randomizedImages, setRandomizedImages] = useState<any[]>([])
     const [visibleCount, setVisibleCount] = useState(12) // Default menampilkan 12 gambar
     
+    // State untuk mengontrol loading dari keseluruhan gallery
+    const [isGalleryLoading, setIsGalleryLoading] = useState(true)
+    
+    // State untuk melacak loading individual gambar
+    const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({})
+    
     // Konstanta untuk jumlah gambar yang ditambahkan per klik "load more"
     const IMAGES_PER_LOAD = 12
+    
+    // Ref untuk pelacakan jumlah gambar yang dimuat
+    const loadedImagesCountRef = useRef(0)
 
-    // Randomisasi tata letak saat komponen dimuat
+    // Create skeleton layout model
+    const [skeletonItems, setSkeletonItems] = useState<Array<{aspectRatio: string, spacing: string}>>([])
+
+    // Persiapkan layout skeleton saat komponen dimuat pertama kali
     useEffect(() => {
-        // Tambahkan properti tambahan untuk setiap gambar
+        // Buat model skeleton yang sama dengan layout masonry yang akan datang
+        const skeletonModels = Array(visibleCount).fill(null).map(() => ({
+            aspectRatio: aspectRatios[Math.floor(Math.random() * aspectRatios.length)],
+            spacing: getRandomSpacing()
+        }))
+        setSkeletonItems(skeletonModels)
+        
+        // Randomisasi tata letak saat komponen dimuat
         const imagesWithRandomProps = images.slice(0, 100).map((image, index) => {
             // Gunakan nilai acak untuk menentukan tata letak masonry
-            const aspectRatio = aspectRatios[Math.floor(Math.random() * aspectRatios.length)];
-            const spacing = getRandomSpacing();
+            const aspectRatio = index < skeletonModels.length 
+                ? skeletonModels[index].aspectRatio // Gunakan model skeleton yang sama
+                : aspectRatios[Math.floor(Math.random() * aspectRatios.length)];
+                
+            const spacing = index < skeletonModels.length
+                ? skeletonModels[index].spacing // Gunakan model skeleton yang sama
+                : getRandomSpacing();
 
-            // Tentukan ukuran untuk Lightbox (perkiraan)
+            // Tentukan ukuran untuk Lightbox
             let width = 1200;
             let height = 800;
 
@@ -76,25 +101,50 @@ const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
         });
 
         setRandomizedImages(imagesWithRandomProps);
-    }, [images]);
+        
+        // Simulasi loading awal (opsional)
+        const timer = setTimeout(() => {
+            // Default to showing the gallery after 800ms even if images aren't loaded,
+            // to avoid gallery being stuck in loading state if images fail
+            setIsGalleryLoading(false);
+        }, 800);
+        
+        return () => clearTimeout(timer);
+    }, [images, visibleCount]);
 
     const openLightbox = (index: number) => {
         setCurrentImageIndex(index)
         setIsOpen(true)
     }
 
-    // Mempersiapkan format gambar untuk Lightbox
-    const lightboxImages = randomizedImages.map(img => ({
-        src: img.src,
-        alt: img.alt,
-        width: img.width,
-        height: img.height
-    }))
+    // Handler untuk menandai ketika gambar dimuat
+    const handleImageLoaded = (index: number) => {
+        setLoadedImages(prev => ({
+            ...prev,
+            [index]: true
+        }))
+        
+        loadedImagesCountRef.current += 1;
+        
+        // Jika semua gambar yang visible sudah dimuat, set gallery loading ke false
+        if (loadedImagesCountRef.current >= Math.min(visibleCount, randomizedImages.length)) {
+            setIsGalleryLoading(false);
+        }
+    }
 
     // Fungsi untuk menangani klik tombol "Load More"
     const handleLoadMore = () => {
+        // Set loading hanya untuk gambar baru yang akan dimuat
         setVisibleCount(prevCount => prevCount + IMAGES_PER_LOAD)
     }
+
+    // Mempersiapkan format gambar untuk PhotoSwipe
+    const photoSwipeItems = randomizedImages.map(img => ({
+        src: img.src,
+        w: img.width,
+        h: img.height,
+        title: img.alt
+    }))
 
     // Mendapatkan apakah masih ada gambar lain yang bisa ditampilkan
     const hasMoreImages = visibleCount < randomizedImages.length
@@ -138,9 +188,33 @@ const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
                 </svg>
             </div>
 
-            {/* Dynamic Masonry Gallery - Fixed for mobile */}
-            <div
-                className="columns-2 sm:columns-2 md:columns-3 gap-4 space-y-4"
+            {/* Tampilkan skeleton layout saat loading */}
+            <AnimatePresence>
+                {isGalleryLoading && (
+                    <motion.div
+                        initial={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="columns-2 sm:columns-2 md:columns-3 gap-4 space-y-4"
+                        style={{ columnFill: 'balance' }}
+                    >
+                        {skeletonItems.map((item, idx) => (
+                            <MasonryItemSkeleton 
+                                key={`skeleton-${idx}`} 
+                                aspectRatio={item.aspectRatio} 
+                                spacing={item.spacing} 
+                            />
+                        ))}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* Masonry Gallery - Tampil setelah loading */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isGalleryLoading ? 0 : 1 }}
+                transition={{ duration: 0.4 }}
+                className={`columns-2 sm:columns-2 md:columns-3 gap-4 space-y-4 ${isGalleryLoading ? 'hidden' : 'block'}`}
                 style={{ columnFill: 'balance' }}
             >
                 {randomizedImages.slice(0, visibleCount).map((image, index) => (
@@ -150,42 +224,55 @@ const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: Math.min(index * 0.05, 1.5) }} // Batasi delay maksimum
+                        transition={{ duration: 0.5, delay: Math.min(index * 0.05, 1.5) }}
                     >
                         <div
                             className={`relative cursor-pointer group overflow-hidden rounded-lg ${image.aspectRatio}`}
                             onClick={() => openLightbox(index)}
                         >
+                            {/* Individual image skeleton while loading */}
+                            {!loadedImages[index] && (
+                                <div className="absolute inset-0 bg-gray-200 rounded-lg overflow-hidden">
+                                    <div className="animate-shimmer absolute inset-0 
+                                        bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:400%_100%]" />
+                                </div>
+                            )}
+                            
                             <Image
                                 src={image.src}
                                 alt={image.alt}
                                 fill
                                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105 rounded-lg"
+                                className={`object-cover transition-transform duration-500 group-hover:scale-105 rounded-lg ${
+                                    loadedImages[index] ? 'opacity-100' : 'opacity-0'
+                                }`}
                                 loading={index < 6 ? "eager" : "lazy"} // Load lebih cepat untuk 6 gambar pertama
+                                onLoad={() => handleImageLoaded(index)}
                             />
 
-                            {/* Overlay on hover */}
-                            <div className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <div className="bg-white p-3 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-300">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        className="h-6 w-6 text-primary"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                                    </svg>
+                            {/* Overlay on hover - only show when image is loaded */}
+                            {loadedImages[index] && (
+                                <div className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <div className="bg-white p-3 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-300">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="h-6 w-6 text-primary"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                        </svg>
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                         </div>
                     </motion.div>
                 ))}
-            </div>
+            </motion.div>
 
             {/* Load More Button - Tampil hanya jika masih ada gambar lagi */}
-            {hasMoreImages && (
+            {hasMoreImages && !isGalleryLoading && (
                 <div className="mt-10 text-center">
                     <motion.button
                         initial={{ opacity: 0, y: 10 }}
@@ -216,32 +303,34 @@ const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images }) => {
                 </div>
             )}
 
-            {/* Lightbox Component - Menggunakan class styling */}
-            <div className="custom-lightbox-container">
+            {/* PhotoSwipe Lightbox */}
+            {isOpen && (
                 <Lightbox
-                    open={isOpen}
-                    close={() => setIsOpen(false)}
-                    slides={lightboxImages}
-                    index={currentImageIndex}
-                    plugins={[Thumbnails, Zoom, Counter]}
-                    thumbnails={{
-                        position: 'bottom',
-                        width: 120,
-                        height: 80,
-                        border: 2,
-                        borderRadius: 8,
-                        padding: 4,
-                        gap: 16
-                    }}
-                    zoom={{
-                        maxZoomPixelRatio: 3,
-                        zoomInMultiplier: 2,
-                        doubleTapDelay: 300,
-                    }}
-                    counter={{ container: { style: { top: '12px', right: '12px' } } }}
-                    className="custom-lightbox"
-                />
-            </div>
+                    items={photoSwipeItems}
+                    isOpen={isOpen}
+                    options={{
+                        close: () => setIsOpen(false),
+                        index: currentImageIndex,
+                        showAnimationDuration: 250,
+                        hideAnimationDuration: 250,
+                        bgOpacity: 0.85,
+                        spacing: 0.12,
+                        allowPanToNext: true,
+                        maxSpreadZoom: 3,
+                        closeOnScroll: false,
+                        closeOnVerticalDrag: true,
+                        history: false,
+                        captionEl: true,
+                        fullscreenEl: true,
+                        zoomEl: true,
+                        shareEl: false,
+                        counterEl: true,
+                        arrowEl: true,
+                        preloaderEl: true
+                    }} closeHandler={function (): void {
+                        throw new Error('Function not implemented.')
+                    } }                />
+            )}
         </div>
     )
 }

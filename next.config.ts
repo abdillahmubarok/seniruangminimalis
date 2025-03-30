@@ -19,11 +19,14 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY,
   },
-  // Mengaktifkan React Server Components (default untuk App Router di Next.js 15+)
   experimental: {
+    // Fitur experimental Next.js 15+
     serverActions: {
+      bodySizeLimit: '2mb',
       allowedOrigins: ['localhost:3000', 'your-production-domain.com'],
     },
+    typedRoutes: true,
+    webVitalsAttribution: ['CLS', 'LCP', 'FCP', 'FID', 'INP', 'TTFB'],
     // Tambahkan opsi lain yang mungkin diperlukan
     optimizePackageImports: ['framer-motion'],
   },
@@ -43,4 +46,29 @@ const nextConfig: NextConfig = {
   },
 }
 
+
 export default nextConfig
+
+
+
+
+
+
+
+
+
+
+
+
+
+// KODE LAMA
+// import type { NextConfig } from "next";
+
+// const nextConfig: NextConfig = {
+//   /* config options here */
+//   images: {
+//     domains: ['eightheme.com'],
+//   },
+// };
+
+// export default nextConfig;
