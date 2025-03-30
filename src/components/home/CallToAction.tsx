@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import AnimatedHeadline from '../ui/AnimatedHeadline'
 
+
 const CallToAction = () => {
   return (
     <section className="py-24 px-4 bg-light">

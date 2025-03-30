@@ -1,10 +1,9 @@
+// app/not-found.tsx
 'use client'
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { type Route } from 'next'
-import { routes } from '@/types/navigation-types' // Mengimpor routes dari file yang kita buat sebelumnya
 
 const NotFoundPage = () => {
     const [isVisible, setIsVisible] = useState(false)
@@ -14,12 +13,12 @@ const NotFoundPage = () => {
         setIsVisible(true)
     }, [])
 
-    // Daftar link cepat untuk navigasi menggunakan typed routes
+    // Daftar link cepat untuk navigasi
     const quickLinks = [
-        { name: 'Beranda', path: routes.home },
-        { name: 'Layanan', path: routes.services }, // Perhatikan perubahan dari '/services' menjadi '/layanan'
-        { name: 'Portofolio', path: routes.portfolio },
-        { name: 'Hubungi Kami', path: routes.contact }
+        { name: 'Beranda', path: '/' },
+        { name: 'Layanan', path: '/services' },
+        { name: 'Portofolio', path: '/portfolio' },
+        { name: 'Hubungi Kami', path: '/kontak' }
     ]
 
     return (
@@ -80,7 +79,7 @@ const NotFoundPage = () => {
 
                             {/* Navigasi Utama */}
                             <Link
-                                href={routes.home}
+                                href="/"
                                 className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-colors mb-8 group"
                             >
                                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,7 +97,7 @@ const NotFoundPage = () => {
                                 <div className="flex flex-wrap gap-2">
                                     {quickLinks.map((link) => (
                                         <Link
-                                            key={link.name}
+                                            key={link.path}
                                             href={link.path}
                                             className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-secondary hover:text-primary transition-colors text-sm"
                                         >
