@@ -109,7 +109,7 @@ const ServiceBoxes = () => {
       title: 'Wall Moulding & Backdrop',
       description: 'Solusi desain dinding modern dengan wall moulding, panel gypsum, wallpanel WPC, dan backdrop TV yang menambah nilai estetika ruangan Anda.',
       image: '/images/section/services/backdrop-tv.jpg',
-      linkUrl: '/layanan/dinding',
+      linkUrl: '/layanan/wall-moulding',
       isFeature: true
     },
     {
@@ -118,7 +118,7 @@ const ServiceBoxes = () => {
       title: 'Furniture & Interior',
       description: 'Pembuatan kitchen set, partisi, background live, dan kanopi dengan desain kustom yang fungsional dan menyesuaikan kebutuhan ruangan Anda.',
       image: '/images/section/services/kitchen.jpg',
-      linkUrl: '/layanan/furniture',
+      linkUrl: '/layanan/custom-project',
       isFeature: false
     }
   ];
